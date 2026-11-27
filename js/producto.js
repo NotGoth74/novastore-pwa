@@ -1,0 +1,8 @@
+(async()=>{
+ const list=await Nova.getProducts();const id=new URLSearchParams(location.search).get('id');const p=list.find(product=>product.id===id);const detail=document.querySelector('#product-detail');
+ if(!p){detail.innerHTML='<div class="empty"><div class="symbol">🔍</div><h2>Producto no encontrado</h2><p>El artículo que buscas no existe.</p><a class="btn btn-primary" href="catalogo.html">Ver productos</a></div>';document.querySelector('#related-products').innerHTML=list.slice(0,4).map(Nova.productCard).join('');return}
+ document.title=`${p.nombre} | NovaStore`;
+ detail.innerHTML=`<div class="detail-layout"><div class="detail-image"><img src="${p.imagen}" alt="${Nova.safeText(p.nombre)}"></div><section class="detail-info"><div class="eyebrow">${Nova.safeText(p.categoria)}</div><h1>${Nova.safeText(p.nombre)}</h1><p>${Nova.safeText(p.descripcion)}</p><div class="price">${Nova.toMoney(p.precio)}</div><p>✓ Diseño práctico &nbsp; ✓ Selección NovaStore</p><label class="qty-control">Cantidad <input id="detail-qty" type="number" min="1" max="99" value="1" aria-label="Cantidad"></label><button class="btn btn-primary" id="add-detail" type="button">🛒 Agregar al carrito</button><p><a href="catalogo.html">← Seguir explorando</a></p></section></div>`;
+ document.querySelector('#add-detail').addEventListener('click',()=>{const input=document.querySelector('#detail-qty');const qty=Math.max(1,Math.min(99,Math.floor(Number(input.value)||1)));input.value=qty;Nova.addItem(p.id,qty)});
+ document.querySelector('#related-products').innerHTML=list.filter(item=>item.id!==p.id).slice(0,4).map(Nova.productCard).join('');
+})();

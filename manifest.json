@@ -1,0 +1,26 @@
+{
+  "id": "./index.html",
+  "name": "NovaStore · Catálogo tecnológico",
+  "short_name": "NovaStore",
+  "description": "Catálogo de productos tecnológicos con carrito, filtros y modo oscuro.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1b39",
+  "theme_color": "#194186",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

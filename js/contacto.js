@@ -1,0 +1,8 @@
+(()=>{
+ const form=document.querySelector('#contact-form');const $=sel=>document.querySelector(sel);
+ function error(id,message){const input=$(`#contact-${id}`),span=$(`#${id}-error`);span.textContent=message;input.setAttribute('aria-invalid',String(Boolean(message)));return !message}
+ function validate(){const name=$('#contact-name').value.trim(),email=$('#contact-email').value.trim(),subject=$('#contact-subject').value,message=$('#contact-message').value.trim();
+ const checks=[error('name',name.length>=3?'':'Escribe al menos 3 caracteres.'),error('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'':'Introduce un correo electrónico válido.'),error('subject',subject?'':'Selecciona un asunto.'),error('message',message.length>=10?'':'Escribe al menos 10 caracteres.')];return checks.every(Boolean)}
+ form.addEventListener('submit',e=>{e.preventDefault();$('#contact-success').hidden=true;if(!validate()){form.querySelector('[aria-invalid="true"]').focus();return}const name=$('#contact-name').value.trim();$('#contact-success').textContent=`¡Gracias, ${name}! Tu mensaje pasó la validación. En esta demostración no se envía a ningún servidor.`;$('#contact-success').hidden=false;form.reset();['name','email','subject','message'].forEach(id=>{document.querySelector(`#${id}-error`).textContent='';document.querySelector(`#contact-${id}`).removeAttribute('aria-invalid')});Nova.toast('Formulario validado correctamente ✓')});
+ ['name','email','subject','message'].forEach(id=>{$(`#contact-${id}`).addEventListener('input',()=>{$(`#${id}-error`).textContent='';$(`#contact-${id}`).removeAttribute('aria-invalid')})});
+})();

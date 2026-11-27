@@ -1,0 +1,13 @@
+(async()=>{
+ const products=await Nova.getProducts();const view=document.querySelector('#cart-view');
+ function render(){const cart=Nova.getCart();const items=Object.entries(cart).map(([id,qty])=>({p:products.find(p=>p.id===id),qty:Number(qty)})).filter(x=>x.p&&x.qty>0);
+ if(!items.length){view.innerHTML='<div class="empty"><div class="symbol">🛒</div><h2>Tu carrito está vacío</h2><p>¡Hay muchos productos esperando por ti!</p><a class="btn btn-primary" href="catalogo.html">Explorar catálogo</a></div>';return}
+ const total=items.reduce((sum,{p,qty})=>sum+p.precio*qty,0);
+ view.innerHTML=`<div class="cart-layout"><section class="panel" style="padding:5px 22px"><h2 style="margin:19px 0 0;font-size:1.3rem">Tus productos (${items.length})</h2>${items.map(({p,qty})=>`<article class="cart-item"><a href="producto.html?id=${p.id}"><img src="${p.imagen}" alt="${Nova.safeText(p.nombre)}"></a><div class="cart-item-body"><h3><a href="producto.html?id=${p.id}">${Nova.safeText(p.nombre)}</a></h3><div class="muted">${Nova.safeText(p.categoria)}</div><strong>${Nova.toMoney(p.precio)}</strong><p style="margin:8px 0 0"><button class="linklike cart-delete" data-id="${p.id}" type="button">Eliminar</button></p></div><label class="field">Cantidad<input class="cart-qty" type="number" min="1" max="99" value="${qty}" data-id="${p.id}" aria-label="Cantidad de ${Nova.safeText(p.nombre)}"></label></article>`).join('')}</section><aside class="panel summary"><h3>Resumen del pedido</h3><div class="summary-row"><span>Productos</span><span>${items.reduce((n,x)=>n+x.qty,0)}</span></div><div class="summary-row"><span>Envío</span><span class="muted">No calculado</span></div><div class="summary-row summary-total"><span>Subtotal</span><span>${Nova.toMoney(total)}</span></div><p class="muted" style="font-size:.85rem">Proyecto académico: no se realizan cobros ni pedidos reales.</p><button type="button" class="btn btn-primary" id="demo-checkout" style="width:100%">Simular pedido</button><button type="button" class="btn btn-outline" id="clear-cart" style="width:100%;margin-top:10px">Vaciar carrito</button></aside></div>`;
+ view.querySelectorAll('.cart-delete').forEach(b=>b.addEventListener('click',()=>Nova.setQty(b.dataset.id,0)));
+ view.querySelectorAll('.cart-qty').forEach(input=>input.addEventListener('change',()=>Nova.setQty(input.dataset.id,Math.max(1,Number(input.value)||1))));
+ document.querySelector('#clear-cart').addEventListener('click',()=>{Nova.saveCart({});Nova.toast('Carrito vaciado')});
+ document.querySelector('#demo-checkout').addEventListener('click',()=>{Nova.saveCart({});Nova.toast('¡Pedido de demostración completado! No se realizó ningún cobro.')});
+ }
+ document.addEventListener('nova:cart-change',render);render();
+})();
